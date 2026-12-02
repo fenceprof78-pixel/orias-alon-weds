@@ -60,7 +60,7 @@ const WEDDING = {
     // add more lines here
   ],
 
-  /* ---------- 9. OTHER GUESTS (one name per line) ---------- */
+  /* ---------- 9. SPECIAL GUESTS (one name per line) ---------- */
   guests: [
     "Guest Name One",
     "Guest Name Two",
@@ -70,6 +70,11 @@ const WEDDING = {
     "Guest Name Six"
     // add more lines here
   ],
+
+  /* ---------- 10. MAP PICTURE (small map on the "Where" slide) ----------
+     Leave "" to hide it. To use another place, open it in Google Maps and use
+     Share > Embed a map, then paste only the link that is inside src="...".   */
+  mapEmbed: "https://www.google.com/maps?q=Tagongtong%2C+Goa%2C+Camarines+Sur&output=embed",
 
   /* ---------- 11. ENTOURAGE ----------
      Each group has a title and a list of names. Groups with an empty list
@@ -113,11 +118,55 @@ const WEDDING = {
     maxGuests: 5
   },
 
-  /* ---------- 14. PHOTO GALLERY ----------
+  /* ---------- 14. DRESS CODE ----------
+     Everything here shows on the "Dress Code" slide.
+     palette = the colors guests should wear (name + color code like "#2f5d46").
+     Add or delete lines in palette freely.
+     THE TEXT BELOW IS A SAMPLE - replace it with your own.                    */
+  dressCode: {
+    title: "Dress Code",
+    intro: "We would love to see you in our wedding colors as we celebrate together.",
+    attire: "Semi-Formal / Filipiniana",
+    palette: [
+      { name: "Forest Green", color: "#1f3d2e" },
+      { name: "Emerald",      color: "#2f5d46" },
+      { name: "Sage",         color: "#7fa38a" },
+      { name: "Mint",         color: "#cfe3d3" },
+      { name: "Champagne",    color: "#e8d9b5" }
+    ],
+    menTitle: "Gentlemen",
+    men: "Barong Tagalog or polo with slacks in neutral or green tones.",
+    womenTitle: "Ladies",
+    women: "Dress, terno or Filipiniana in any of the colors above.",
+    note: "Kindly avoid white and ivory so our bride stands out."
+  },
+
+  /* ---------- 15. GIFT IDEAS ----------
+     ideas    = cards shown on the "Gift Ideas" slide (icon, title, note).
+     payments = optional online gift details. Leave the list empty [] to hide it.
+                Example line:  { label: "GCash", detail: "0900 000 0000 (Account Name)" }
+     THE TEXT BELOW IS A SAMPLE - replace it with your own.                    */
+  gifts: {
+    title: "Gift Ideas",
+    intro: "Your presence is the greatest gift of all. If you wish to bless us further, here are a few ideas.",
+    ideas: [
+      { icon: "💌", title: "Monetary gift",       note: "Helps us start our new life together." },
+      { icon: "🏡", title: "Home essentials",     note: "Kitchenware, linens and appliances." },
+      { icon: "🌿", title: "Plants and decor",    note: "Something green for our new home." },
+      { icon: "🎁", title: "Gift certificates",   note: "Groceries, home stores or dining." }
+    ],
+    payTitle: "Send a gift online",
+    payments: [
+      // { label: "GCash", detail: "0900 000 0000 (Account Name)" }
+    ]
+  },
+
+  /* ---------- 16. PHOTO GALLERY (slider) ----------
      file    = picture inside the "images" folder
      caption = text shown when the photo is opened (leave "" for none)
      Reorder lines to reorder the gallery. Delete a line to remove a photo.   */
   photos: [
+    { file: "prenup-banner.jpg", caption: "" },
     { file: "photo1.jpg",  caption: "" },
     { file: "photo2.jpg",  caption: "" },
     { file: "photo3.jpg",  caption: "" },
@@ -132,6 +181,6 @@ const WEDDING = {
     { file: "photo12.jpg", caption: "" }
   ],
 
-  /* ---------- 15. FOOTER TEXT ---------- */
+  /* ---------- 17. FOOTER TEXT ---------- */
   footer: "With love and gratitude, Alvin & Joan"
 };
