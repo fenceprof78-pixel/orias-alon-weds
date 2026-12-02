@@ -127,7 +127,7 @@ const WEDDING = {
   dressCode: {
     title: "Dress Code",
     intro: "We would love to see you in our wedding colors as we celebrate together.",
-    attire: "Semi-Formal / Filipiniana",
+    attire: "Semi-Formal / Formal",
     palette: [
       { name: "Forest Green", color: "#1f3d2e" },
       { name: "Emerald",      color: "#2f5d46" },
@@ -138,7 +138,7 @@ const WEDDING = {
     menTitle: "Gentlemen",
     men: "Barong Tagalog or polo with slacks in neutral or green tones.",
     womenTitle: "Ladies",
-    women: "Dress, terno or Filipiniana in any of the colors above.",
+    women: "Dress, terno  in any of the colors above.",
     note: "Kindly avoid white and ivory so our bride stands out."
   },
 
@@ -151,10 +151,10 @@ const WEDDING = {
     title: "Gift Ideas",
     intro: "Your presence is the greatest gift of all. If you wish to bless us further, here are a few ideas.",
     ideas: [
-      { icon: "💌", title: "Monetary gift",       note: "Helps us start our new life together." },
+      { icon: "💰", title: "Monetary gift",       note: "Helps us start our new life together." },
       { icon: "🏡", title: "Home essentials",     note: "Kitchenware, linens and appliances." },
       { icon: "🌿", title: "Plants and decor",    note: "Something green for our new home." },
-      { icon: "🎁", title: "Gift certificates",   note: "Groceries, home stores or dining." }
+      { icon: "🎁", title: "Gift",   note: "Surprise us." }
     ],
     payTitle: "Send a gift online",
     payments: [
