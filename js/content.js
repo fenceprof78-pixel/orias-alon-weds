@@ -14,6 +14,7 @@ const WEDDING = {
   /* ---------- 2. DATE AND TIME ----------
      dateText   = the date shown on the page
      countdown  = used by the countdown timer: year, month (1-12), day, hour (0-23), minute
+                  (always counted in PHILIPPINE TIME, no matter where the guest is)
      timeText   = leave "" to hide it, or write the ceremony time, e.g. "2:00 PM"          */
   dateText: "Monday, December 28, 2026",
   countdown: { year: 2026, month: 12, day: 28, hour: 0, minute: 0 },
@@ -23,7 +24,7 @@ const WEDDING = {
   venueName: "Tagongtong, Goa",
   venueLine2: "Camarines Sur",
   venueLine3: "Near the Parish Church",
-  mapLink: "https://www.google.com/maps/search/?api=1&query=Tagongtong%2C+Goa%2C+Camarines+Sur",
+  mapLink: "https://maps.app.goo.gl/W9m8VuKZerpbtLMu6",
 
   /* ---------- 4. INVITATION MESSAGE (short text under the names) ---------- */
   message: "Together with our families, we joyfully invite you to celebrate our wedding.",
@@ -74,7 +75,7 @@ const WEDDING = {
   /* ---------- 10. MAP PICTURE (small map on the "Where" slide) ----------
      Leave "" to hide it. To use another place, open it in Google Maps and use
      Share > Embed a map, then paste only the link that is inside src="...".   */
-  mapEmbed: "https://www.google.com/maps?q=Tagongtong%2C+Goa%2C+Camarines+Sur&output=embed",
+  mapEmbed: "https://www.google.com/maps?q=13.6946811,123.4790075&z=17&output=embed",
 
   /* ---------- 11. ENTOURAGE ----------
      Each group has a title and a list of names. Groups with an empty list
