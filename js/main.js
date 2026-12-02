@@ -1,13 +1,25 @@
 /* =====================================================================
-   MAIN.JS  -  makes the page work (fills in your content, countdown,
-   music, photo viewer). You normally do NOT need to edit this file.
-   Edit js/content.js for names, date, venue and photos instead.
+   MAIN.JS  -  makes the page work (fills in your content, slides,
+   sliders, countdown, music, RSVP). You normally do NOT need to edit
+   this file. Edit js/content.js for names, dates, lists and photos.
    ===================================================================== */
 (function () {
   var W = WEDDING;
   var $ = function (id) { return document.getElementById(id); };
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Fill in text from content.js ---------- */
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function fillList(id, names) {
+    var ul = $(id);
+    names.forEach(function (n) { ul.appendChild(el("li", "", n)); });
+  }
+
+  /* ---------- Cover, welcome, venue, footer ---------- */
   $("coverGroom").textContent = W.groom;
   $("coverBride").textContent = W.bride;
   $("coverDate").textContent = W.dateText;
@@ -21,33 +33,80 @@
   $("vLine2").textContent = W.venueLine2;
   $("vLine3").textContent = W.venueLine3;
   $("vMap").href = W.mapLink;
+  if (W.mapEmbed) { $("vMapEmbed").src = W.mapEmbed; $("vMapEmbed").hidden = false; }
   $("foot").textContent = W.footer;
 
   /* ---------- Name lists ---------- */
-  function fillList(id, names) {
-    var ul = $(id);
-    names.forEach(function (n) {
-      var li = document.createElement("li");
-      li.textContent = n;
-      ul.appendChild(li);
-    });
-  }
   fillList("groomParents", W.groomParents);
   fillList("brideParents", W.brideParents);
   fillList("sponsorsMale", W.sponsorsMale);
   fillList("sponsorsFemale", W.sponsorsFemale);
   fillList("guests", W.guests);
 
+  /* ---------- Entourage ---------- */
+  W.entourage.forEach(function (g) {
+    if (!g.names || !g.names.length) return;
+    var d = el("div"), ul = el("ul", "names-list");
+    d.appendChild(el("h3", "", g.title));
+    g.names.forEach(function (n) { ul.appendChild(el("li", "", n)); });
+    d.appendChild(ul);
+    $("entourage").appendChild(d);
+  });
+
+  /* ---------- Schedule ---------- */
+  W.schedule.forEach(function (e) {
+    var li = el("li"), b = el("span", "e");
+    b.appendChild(el("strong", "", e.title));
+    if (e.note) b.appendChild(el("small", "", e.note));
+    li.appendChild(el("span", "t", e.time));
+    li.appendChild(b);
+    $("schedule").appendChild(li);
+  });
+
+  /* ---------- Dress code ---------- */
+  var D = W.dressCode;
+  $("dcTitle").textContent = D.title;
+  $("dcIntro").textContent = D.intro;
+  $("dcAttire").textContent = D.attire;
+  $("dcMenTitle").textContent = D.menTitle;
+  $("dcMen").textContent = D.men;
+  $("dcWomenTitle").textContent = D.womenTitle;
+  $("dcWomen").textContent = D.women;
+  $("dcNote").textContent = D.note;
+  $("dcNote").hidden = !D.note;
+  D.palette.forEach(function (c) {
+    var li = el("li"), sw = el("span", "sw");
+    sw.style.background = c.color;
+    li.appendChild(sw);
+    li.appendChild(el("span", "", c.name));
+    $("dcPalette").appendChild(li);
+  });
+
+  /* ---------- Gift ideas ---------- */
+  var G = W.gifts;
+  $("gfTitle").textContent = G.title;
+  $("gfIntro").textContent = G.intro;
+  G.ideas.forEach(function (i) {
+    var li = el("li");
+    li.appendChild(el("span", "ic", i.icon));
+    li.appendChild(el("strong", "", i.title));
+    li.appendChild(el("small", "", i.note));
+    $("gfIdeas").appendChild(li);
+  });
+  $("gfPayWrap").hidden = !(G.payments && G.payments.length);
+  $("gfPayTitle").textContent = G.payTitle;
+  (G.payments || []).forEach(function (p) {
+    var li = el("li"); li.appendChild(el("b", "", p.label + ": ")); li.appendChild(document.createTextNode(p.detail));
+    $("gfPay").appendChild(li);
+  });
+
   /* ---------- Countdown ---------- */
-  var c = W.countdown;
+  var c = W.countdown, cd = $("count");
   var target = new Date(c.year, c.month - 1, c.day, c.hour, c.minute, 0);
-  var cd = $("count");
   function tick() {
     var d = target - new Date();
     if (d <= 0) { cd.textContent = "Today is the day"; return; }
-    var days = Math.floor(d / 864e5),
-        hrs = Math.floor(d % 864e5 / 36e5),
-        min = Math.floor(d % 36e5 / 6e4);
+    var days = Math.floor(d / 864e5), hrs = Math.floor(d % 864e5 / 36e5), min = Math.floor(d % 36e5 / 6e4);
     cd.innerHTML = [[days, "days"], [hrs, "hours"], [min, "minutes"]].map(function (x) {
       return "<div><b>" + x[0] + "</b><span>" + x[1] + "</span></div>";
     }).join("");
@@ -55,39 +114,92 @@
   tick();
   setInterval(tick, 30000);
 
-  /* ---------- Entourage ---------- */
-  var ent = $("entourage");
-  W.entourage.forEach(function (g) {
-    if (!g.names || !g.names.length) return;
-    var d = document.createElement("div");
-    var h = document.createElement("h3"); h.textContent = g.title;
-    var ul = document.createElement("ul"); ul.className = "names-list";
-    g.names.forEach(function (n) { var li = document.createElement("li"); li.textContent = n; ul.appendChild(li); });
-    d.appendChild(h); d.appendChild(ul); ent.appendChild(d);
+  /* ---------- Photo slider panes ---------- */
+  W.photos.forEach(function (p, i) {
+    var f = el("figure", "pane photo"), img = el("img");
+    img.src = "images/" + p.file;
+    img.alt = p.caption || W.groom + " and " + W.bride + " photo " + (i + 1);
+    if (i > 0) img.loading = "lazy";
+    f.appendChild(img);
+    if (p.caption) f.appendChild(el("figcaption", "", p.caption));
+    $("photoSlider").querySelector(".track").appendChild(f);
   });
 
-  /* ---------- Schedule ---------- */
-  var sch = $("schedule");
-  W.schedule.forEach(function (e) {
-    var li = document.createElement("li");
-    var t = document.createElement("span"); t.className = "t"; t.textContent = e.time;
-    var b = document.createElement("span"); b.className = "e";
-    var s = document.createElement("strong"); s.textContent = e.title; b.appendChild(s);
-    if (e.note) { var n = document.createElement("small"); n.textContent = e.note; b.appendChild(n); }
-    li.appendChild(t); li.appendChild(b); sch.appendChild(li);
+  /* ---------- Generic slider (swipe, arrows, tabs, dots, keyboard) ---------- */
+  function initSlider(root) {
+    var track = root.querySelector(".track"), n = track.children.length;
+    var tabs = [].slice.call(root.querySelectorAll(".tabs [data-go]"));
+    var prev = root.querySelector(".prev"), next = root.querySelector(".next");
+    var dotsBox = root.querySelector(".sdots"), dots = [], idx = 0, raf;
+
+    if (dotsBox) {
+      for (var i = 0; i < n; i++) {
+        (function (k) {
+          var b = el("button"); b.type = "button"; b.setAttribute("aria-label", "Go to " + (k + 1));
+          b.addEventListener("click", function () { go(k); });
+          dotsBox.appendChild(b); dots.push(b);
+        })(i);
+      }
+    }
+    function mark() {
+      tabs.forEach(function (t, k) { t.classList.toggle("on", k === idx); t.setAttribute("aria-selected", k === idx); });
+      dots.forEach(function (d, k) { d.classList.toggle("on", k === idx); });
+      if (prev) prev.disabled = idx === 0;
+      if (next) next.disabled = idx === n - 1;
+    }
+    function go(i) {
+      idx = Math.max(0, Math.min(n - 1, i));
+      track.scrollTo({ left: idx * track.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
+      mark();
+    }
+    tabs.forEach(function (t, k) { t.addEventListener("click", function () { go(k); }); });
+    if (prev) prev.addEventListener("click", function () { go(idx - 1); });
+    if (next) next.addEventListener("click", function () { go(idx + 1); });
+    track.addEventListener("scroll", function () {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () {
+        var i = Math.round(track.scrollLeft / track.clientWidth);
+        if (i !== idx) { idx = i; mark(); }
+      });
+    });
+    root.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") go(idx + 1);
+      else if (e.key === "ArrowLeft") go(idx - 1);
+    });
+    window.addEventListener("resize", function () { track.scrollTo({ left: idx * track.clientWidth, behavior: "auto" }); });
+    mark();
+  }
+  initSlider($("peopleSlider"));
+  initSlider($("photoSlider"));
+
+  /* ---------- Side dots: jump between slides ---------- */
+  var slides = [].slice.call(document.querySelectorAll(".slide")), nav = $("pageNav"), navBtns = [];
+  slides.forEach(function (s) {
+    var b = el("button"); b.type = "button";
+    b.setAttribute("aria-label", s.getAttribute("data-title")); b.title = s.getAttribute("data-title");
+    b.addEventListener("click", function () { s.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); });
+    nav.appendChild(b); navBtns.push(b);
   });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var k = slides.indexOf(en.target);
+        navBtns.forEach(function (b, j) { b.classList.toggle("on", j === k); });
+      });
+    }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
+    slides.forEach(function (s) { io.observe(s); });
+  }
 
   /* ---------- RSVP (saves to Supabase through its REST API) ---------- */
   var R = W.rsvp, form = $("rsvpForm"), statusEl = $("rStatus"), submitBtn = $("rSubmit");
   $("rsvpDeadline").textContent = R.deadline;
   $("rsvpDeadline").hidden = !R.deadline;
   var sel = $("rGuests");
-  for (var g = 1; g <= R.maxGuests; g++) { var o = document.createElement("option"); o.value = g; o.textContent = g; sel.appendChild(o); }
-  var radios = form.querySelectorAll('input[name="attending"]');
+  for (var g = 1; g <= R.maxGuests; g++) { var o = el("option", "", g); o.value = g; sel.appendChild(o); }
   function syncGuests() { $("guestsWrap").hidden = form.attending.value === "no"; }
-  radios.forEach(function (r) { r.addEventListener("change", syncGuests); });
+  [].forEach.call(form.querySelectorAll('input[name="attending"]'), function (r) { r.addEventListener("change", syncGuests); });
   syncGuests();
-
   function say(msg, ok) { statusEl.textContent = msg; statusEl.className = "form-status " + (ok ? "ok" : "err"); }
 
   form.addEventListener("submit", function (e) {
@@ -97,82 +209,43 @@
     if ($("rHp").value) { say("Thank you!", true); return; }          // spam trap
     if (!R.supabaseUrl || !R.supabaseAnonKey) { say("RSVP is not open yet. Please check back soon.", false); return; }
     var attending = form.attending.value === "yes";
-    var row = {
-      name: name,
-      attending: attending,
-      guests: attending ? parseInt(sel.value, 10) : 0,
-      message: $("rMsg").value.trim() || null
-    };
-    submitBtn.disabled = true; say("Sending...", true);
-    var headers = {
-      "Content-Type": "application/json",
-      "apikey": R.supabaseAnonKey,
-      "Prefer": "return=minimal"
-    };
+    var row = { name: name, attending: attending, guests: attending ? parseInt(sel.value, 10) : 0, message: $("rMsg").value.trim() || null };
+    var headers = { "Content-Type": "application/json", "apikey": R.supabaseAnonKey, "Prefer": "return=minimal" };
     // Old-style keys (start with "eyJ") also go in Authorization.
     // New "sb_publishable_..." keys must NOT be sent there.
     if (R.supabaseAnonKey.indexOf("eyJ") === 0) headers["Authorization"] = "Bearer " + R.supabaseAnonKey;
-    fetch(R.supabaseUrl.replace(/\/$/, "") + "/rest/v1/" + R.table, {
-      method: "POST",
-      headers: headers,
-      body: JSON.stringify(row)
-    }).then(function (res) {
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      form.reset(); syncGuests();
-      say(attending ? "Thank you, " + name + "! We can't wait to celebrate with you." : "Thank you for letting us know, " + name + ". You will be missed.", true);
-    }).catch(function (err) {
-      console.error("RSVP failed:", err);
-      say("Sorry, your RSVP could not be sent. Please try again.", false);
-      submitBtn.disabled = false;
-    }).then(function () { setTimeout(function () { submitBtn.disabled = false; }, 4000); });
+    submitBtn.disabled = true; say("Sending...", true);
+    fetch(R.supabaseUrl.replace(/\/$/, "") + "/rest/v1/" + R.table, { method: "POST", headers: headers, body: JSON.stringify(row) })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        form.reset(); syncGuests();
+        say(attending ? "Thank you, " + name + "! We can't wait to celebrate with you." : "Thank you for letting us know, " + name + ". You will be missed.", true);
+      })
+      .catch(function (err) { console.error("RSVP failed:", err); say("Sorry, your RSVP could not be sent. Please try again.", false); })
+      .then(function () { setTimeout(function () { submitBtn.disabled = false; }, 4000); });
   });
-
-  /* ---------- Gallery + photo viewer ---------- */
-  var gal = $("gallery"), lb = $("lightbox"), lbImg = $("lbImg"), lbCap = $("lbCap");
-  W.photos.forEach(function (p, i) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.setAttribute("aria-label", "Open photo " + (i + 1));
-    var img = document.createElement("img");
-    img.src = "images/" + p.file;
-    img.alt = p.caption || W.groom + " and " + W.bride + " photo " + (i + 1);
-    img.loading = "lazy";
-    b.appendChild(img);
-    b.addEventListener("click", function () {
-      lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = p.caption;
-      lb.hidden = false;
-      $("lbClose").focus();
-    });
-    gal.appendChild(b);
-  });
-  function closeLb() { lb.hidden = true; lbImg.src = ""; }
-  $("lbClose").addEventListener("click", closeLb);
-  lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLb(); });
 
   /* ---------- Music: starts automatically ----------
      Browsers only allow sound after the visitor taps or clicks something.
-     So: we try to play the moment the page loads, and if the browser says no,
-     the music starts on the visitor's very first tap/click/key press
-     (the "Open" button on the cover counts). */
-  var bgm = $("bgm"), musicBtn = $("musicBtn");
-  var wantMusic = true;           // becomes false if the visitor pauses it themselves
+     So we try to play when the page loads, and if the browser says no, the
+     music starts on the visitor's first tap/click/key press (the "Open"
+     button on the cover counts). */
+  var bgm = $("bgm"), musicBtn = $("musicBtn"), wantMusic = true;
   bgm.volume = 0.6;
-
   function setBtn(playing) {
     musicBtn.classList.toggle("muted", !playing);
     musicBtn.setAttribute("aria-label", playing ? "Pause music" : "Play music");
   }
+  var unlockEvents = ["pointerdown", "touchend", "click", "keydown"];
+  function removeUnlock() { unlockEvents.forEach(function (ev) { document.removeEventListener(ev, startMusic, true); }); }
   function startMusic() {
     if (!wantMusic || !bgm.paused) return;
     var p = bgm.play();
     if (p && p.then) p.then(function () { setBtn(true); removeUnlock(); }).catch(function () { setBtn(false); });
   }
-  var unlockEvents = ["pointerdown", "touchend", "click", "keydown"];
-  function removeUnlock() { unlockEvents.forEach(function (ev) { document.removeEventListener(ev, startMusic, true); }); }
   unlockEvents.forEach(function (ev) { document.addEventListener(ev, startMusic, true); });
   musicBtn.hidden = false;
-  startMusic();                   // try right away (works on some browsers)
+  startMusic();
 
   $("openBtn").addEventListener("click", function () {
     $("cover").classList.add("gone");
@@ -185,7 +258,6 @@
     if (bgm.paused) { wantMusic = true; bgm.play(); setBtn(true); }
     else { wantMusic = false; bgm.pause(); setBtn(false); }
   });
-  // pause when the tab/phone screen is hidden, resume when back
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) bgm.pause(); else if (wantMusic) startMusic();
   });
