@@ -106,10 +106,10 @@ const WEDDING = {
        maxGuests       = the most people one RSVP can include
      NEVER put the "service_role" key in this file.                          */
   rsvp: {
-    supabaseUrl: "",
-    supabaseAnonKey: "",
+    supabaseUrl: "https://rigybbjvyrhhbfylsjzd.supabase.co",
+    supabaseAnonKey: "sb_publishable_ALcCHmlERwFszHBy87OGKg_M5S7VU74",
     table: "rsvps",
-    deadline: "Kindly reply on or before December 1, 2026",
+    deadline: "Kindly reply on or before December 25, 2026",
     maxGuests: 5
   },
 
