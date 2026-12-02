@@ -7,6 +7,7 @@
 <title>Alvin &amp; Joan | Wedding Invitation</title>
 <!-- EDIT: text shown when the link is shared -->
 <meta name="description" content="We invite you to the wedding of Alvin & Joan, December 28, 2026, Tagongtong, Goa, Camarines Sur.">
+<meta name="theme-color" content="#1f3d2e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
@@ -14,7 +15,7 @@
 <body class="locked">
 
 <!-- ================= COVER (first screen with the Open button) =================
-     Names and date here are filled automatically from js/content.js.
+     Names and date are filled automatically from js/content.js.
      To change the cover picture, replace images/cover.jpg (keep the same file name). -->
 <section class="cover" id="cover" aria-label="Invitation cover">
   <div class="cover-inner">
@@ -33,99 +34,136 @@
 </button>
 <audio id="bgm" src="audio/music.mp3" loop preload="auto"></audio>
 
+<!-- Side dots to jump between slides (made automatically; the data-title of each slide is its label) -->
+<nav class="page-nav" id="pageNav" aria-label="Sections"></nav>
+
 <main id="page">
 
-  <!-- ================= SECTION 1: WELCOME / MESSAGE =================
-       Text comes from js/content.js (message, dateText, timeText). -->
-  <section class="sec welcome">
+  <!-- ================= SLIDE 1: WELCOME =================
+       Text comes from js/content.js (message, dateText, timeText).
+       Change the small line below ("The wedding of") here. -->
+  <section class="slide dark welcome" id="welcome" data-title="Welcome">
+    <p class="eyebrow">The wedding of</p>
     <p class="script big-names"><span id="wGroom"></span> &amp; <span id="wBride"></span></p>
+    <p class="orn" aria-hidden="true">❦</p>
     <p class="msg" id="wMsg"></p>
     <p class="strong" id="wDate"></p>
     <p id="wTime"></p>
     <div class="count" id="count" aria-label="Countdown to the wedding"></div>
   </section>
 
-  <!-- ================= SECTION 2: PRENUP BANNER =================
-       Replace images/prenup-banner.jpg to change this picture. -->
-  <section class="banner">
-    <img src="images/prenup-banner.jpg" alt="Alvin and Joan prenuptial" loading="lazy">
+  <!-- ================= SLIDE 2: OUR MOMENTS (photo slider) =================
+       Photos come from js/content.js (photos). Put new pictures in the images folder. -->
+  <section class="slide light" id="moments" data-title="Our Moments">
+    <h2 class="script">Our Moments</h2>
+    <div class="slider photos" id="photoSlider">
+      <div class="stage">
+        <div class="track" aria-label="Photo slider"></div>
+        <button class="arrow prev" type="button" aria-label="Previous photo">&#8249;</button>
+        <button class="arrow next" type="button" aria-label="Next photo">&#8250;</button>
+      </div>
+      <div class="sdots"></div>
+    </div>
   </section>
 
-  <!-- ================= SECTION 3: PARENTS =================
-       Names come from js/content.js (groomParents, brideParents).
-       To rename the headings, edit the h3 text below. -->
-  <section class="sec">
-    <h2 class="script">With Their Parents</h2>
-    <div class="two-col">
-      <div>
-        <h3>Parents of the Groom</h3>
-        <ul class="names-list" id="groomParents"></ul>
+  <!-- ================= SLIDE 3: OUR LOVED ONES (sliding section) =================
+       ONE slide that holds 4 panels you can swipe or tap through:
+         Parents  |  Principal Sponsors  |  Entourage  |  Special Guests
+       The names come from js/content.js. To rename a tab, edit the button text below.
+       Keep the 4 buttons in the same order as the 4 panels. -->
+  <section class="slide mint" id="people" data-title="Our Loved Ones">
+    <h2 class="script">Our Loved Ones</h2>
+    <div class="slider people" id="peopleSlider">
+      <div class="tabs" role="tablist" aria-label="Choose a group">
+        <button type="button" role="tab" data-go="0">Parents</button>
+        <button type="button" role="tab" data-go="1">Principal Sponsors</button>
+        <button type="button" role="tab" data-go="2">Entourage</button>
+        <button type="button" role="tab" data-go="3">Special Guests</button>
       </div>
-      <div>
-        <h3>Parents of the Bride</h3>
-        <ul class="names-list" id="brideParents"></ul>
+      <div class="stage">
+        <div class="track">
+
+          <!-- PANEL 1: PARENTS (names: groomParents, brideParents) -->
+          <div class="pane" tabindex="0" aria-label="Parents"><div class="pane-in">
+            <div class="two-col">
+              <div><h3>Parents of the Groom</h3><ul class="names-list" id="groomParents"></ul></div>
+              <div><h3>Parents of the Bride</h3><ul class="names-list" id="brideParents"></ul></div>
+            </div>
+          </div></div>
+
+          <!-- PANEL 2: PRINCIPAL SPONSORS (names: sponsorsMale, sponsorsFemale) -->
+          <div class="pane" tabindex="0" aria-label="Principal Sponsors"><div class="pane-in">
+            <div class="two-col">
+              <div><h3>Ninong</h3><ul class="names-list" id="sponsorsMale"></ul></div>
+              <div><h3>Ninang</h3><ul class="names-list" id="sponsorsFemale"></ul></div>
+            </div>
+          </div></div>
+
+          <!-- PANEL 3: ENTOURAGE (groups: entourage) -->
+          <div class="pane" tabindex="0" aria-label="Entourage"><div class="pane-in">
+            <div class="entourage" id="entourage"></div>
+          </div></div>
+
+          <!-- PANEL 4: SPECIAL GUESTS (names: guests) -->
+          <div class="pane" tabindex="0" aria-label="Special Guests"><div class="pane-in">
+            <ul class="names-list guests" id="guests"></ul>
+          </div></div>
+
+        </div>
+        <button class="arrow prev" type="button" aria-label="Previous group">&#8249;</button>
+        <button class="arrow next" type="button" aria-label="Next group">&#8250;</button>
       </div>
     </div>
   </section>
 
-  <!-- ================= SECTION 4: PRINCIPAL SPONSORS =================
-       Names come from js/content.js (sponsorsMale, sponsorsFemale). -->
-  <section class="sec alt">
-    <h2 class="script">Principal Sponsors</h2>
-    <div class="two-col">
-      <div>
-        <h3>Ninong</h3>
-        <ul class="names-list" id="sponsorsMale"></ul>
-      </div>
-      <div>
-        <h3>Ninang</h3>
-        <ul class="names-list" id="sponsorsFemale"></ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= SECTION 5: ENTOURAGE =================
-       Groups and names come from js/content.js (entourage). -->
-  <section class="sec">
-    <h2 class="script">The Entourage</h2>
-    <div class="entourage" id="entourage"></div>
-  </section>
-
-  <!-- ================= SECTION 5B: OTHER GUESTS =================
-       Names come from js/content.js (guests). -->
-  <section class="sec">
-    <h2 class="script">Our Guests</h2>
-    <ul class="names-list guests" id="guests"></ul>
-  </section>
-
-  <!-- ================= SECTION 5C: SCHEDULE =================
-       Events come from js/content.js (schedule). -->
-  <section class="sec alt">
+  <!-- ================= SLIDE 4: SCHEDULE =================
+       Events come from js/content.js (schedule). To rename the heading, edit it here. -->
+  <section class="slide dark" id="schedule-slide" data-title="Schedule">
     <h2 class="script">Schedule of the Day</h2>
     <ol class="schedule" id="schedule"></ol>
   </section>
 
-  <!-- ================= SECTION 6: PHOTO GALLERY =================
-       Photos come from js/content.js (photos). Put new pictures in the images folder. -->
-  <section class="sec">
-    <h2 class="script">Our Moments</h2>
-    <div class="gallery" id="gallery"></div>
-  </section>
-
-  <!-- ================= SECTION 7: WHERE =================
-       Venue text and map link come from js/content.js. -->
-  <section class="sec where">
+  <!-- ================= SLIDE 5: WHERE =================
+       Venue text, map link and map picture come from js/content.js. -->
+  <section class="slide light where" id="where" data-title="Where">
     <h2 class="script">Where</h2>
     <p class="strong" id="vName"></p>
     <p id="vLine2"></p>
     <p id="vLine3"></p>
-    <a class="btn-map" id="vMap" target="_blank" rel="noopener">View on map</a>
+    <iframe class="map" id="vMapEmbed" title="Map of the venue" loading="lazy" referrerpolicy="no-referrer-when-downgrade" hidden></iframe>
+    <a class="btn-map" id="vMap" target="_blank" rel="noopener">Open in Google Maps</a>
   </section>
 
-  <!-- ================= SECTION 8: RSVP =================
+  <!-- ================= SLIDE 6: DRESS CODE =================
+       ALL the text and colors come from js/content.js (dressCode, section 14). -->
+  <section class="slide mint" id="dress" data-title="Dress Code">
+    <h2 class="script" id="dcTitle"></h2>
+    <p class="msg" id="dcIntro"></p>
+    <p class="strong" id="dcAttire"></p>
+    <ul class="swatches" id="dcPalette" aria-label="Color palette"></ul>
+    <div class="two-col">
+      <div><h3 id="dcMenTitle"></h3><p id="dcMen"></p></div>
+      <div><h3 id="dcWomenTitle"></h3><p id="dcWomen"></p></div>
+    </div>
+    <p class="note" id="dcNote"></p>
+  </section>
+
+  <!-- ================= SLIDE 7: GIFT IDEAS =================
+       ALL the text comes from js/content.js (gifts, section 15). -->
+  <section class="slide dark" id="gifts" data-title="Gift Ideas">
+    <h2 class="script" id="gfTitle"></h2>
+    <p class="msg" id="gfIntro"></p>
+    <ul class="cards" id="gfIdeas"></ul>
+    <div class="pay-wrap" id="gfPayWrap">
+      <h3 id="gfPayTitle"></h3>
+      <ul class="pay" id="gfPay"></ul>
+    </div>
+  </section>
+
+  <!-- ================= SLIDE 8: RSVP =================
        Saves answers to your Supabase table. Settings are in js/content.js (rsvp).
        To rename a label or button, edit the text here. -->
-  <section class="sec alt" id="rsvp">
+  <section class="slide light" id="rsvp" data-title="RSVP">
     <h2 class="script">RSVP</h2>
     <p id="rsvpDeadline" class="msg"></p>
     <form class="rsvp-form" id="rsvpForm" novalidate>
@@ -152,18 +190,9 @@
       <button class="btn-open" id="rSubmit" type="submit">Send RSVP</button>
       <p class="form-status" id="rStatus" role="status" aria-live="polite"></p>
     </form>
+    <footer class="foot" id="foot"></footer>
   </section>
-
-  <!-- ================= FOOTER ================= -->
-  <footer class="foot" id="foot"></footer>
 </main>
-
-<!-- Photo viewer (pops up when a gallery photo is tapped) -->
-<div class="lightbox" id="lightbox" hidden>
-  <button class="lb-close" id="lbClose" type="button" aria-label="Close">&times;</button>
-  <img id="lbImg" alt="">
-  <p id="lbCap"></p>
-</div>
 
 <script src="js/content.js"></script>
 <script src="js/main.js"></script>
