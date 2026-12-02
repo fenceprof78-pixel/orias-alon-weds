@@ -31,14 +31,14 @@ const WEDDING = {
 
   /* ---------- 5. PARENTS OF THE GROOM ---------- */
   groomParents: [
-    "Mr. Father of the Groom",      // <-- replace with real name
-    "Mrs. Mother of the Groom"      // <-- replace with real name
+    "Mr. Danilo F. Alon",      // <-- replace with real name
+    "Mrs. Adela C. Alon"      // <-- replace with real name
   ],
 
   /* ---------- 6. PARENTS OF THE BRIDE ---------- */
   brideParents: [
-    "Mr. Father of the Bride",      // <-- replace with real name
-    "Mrs. Mother of the Bride"      // <-- replace with real name
+    "Mr. Mario S. Orias",      // <-- replace with real name
+    "Mrs. Sirley B. Orias"      // <-- replace with real name
   ],
 
   /* ---------- 7. PRINCIPAL SPONSORS - MALE (Ninong) ---------- */
