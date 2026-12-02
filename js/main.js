@@ -104,14 +104,17 @@
       message: $("rMsg").value.trim() || null
     };
     submitBtn.disabled = true; say("Sending...", true);
+    var headers = {
+      "Content-Type": "application/json",
+      "apikey": R.supabaseAnonKey,
+      "Prefer": "return=minimal"
+    };
+    // Old-style keys (start with "eyJ") also go in Authorization.
+    // New "sb_publishable_..." keys must NOT be sent there.
+    if (R.supabaseAnonKey.indexOf("eyJ") === 0) headers["Authorization"] = "Bearer " + R.supabaseAnonKey;
     fetch(R.supabaseUrl.replace(/\/$/, "") + "/rest/v1/" + R.table, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": R.supabaseAnonKey,
-        "Authorization": "Bearer " + R.supabaseAnonKey,
-        "Prefer": "return=minimal"
-      },
+      headers: headers,
       body: JSON.stringify(row)
     }).then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
