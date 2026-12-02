@@ -1,0 +1,156 @@
+/* =====================================================================
+   STYLE.CSS  -  looks of the website
+   EDIT THE COLORS AND FONTS RIGHT HERE (the :root block). Everything
+   else updates automatically.
+   ===================================================================== */
+:root{
+  /* ---- COLORS (change the # codes) ---- */
+  --navy:#1f3a4d;        /* dark text and dark sections */
+  --sea:#6f9bb5;         /* soft blue accent */
+  --mist:#eaf1f4;        /* light blue background */
+  --sand:#f7f1e6;        /* cream background */
+  --gold:#b8975a;        /* gold lines and buttons */
+  --white:#ffffff;
+  /* ---- FONTS ---- */
+  --script:"Pinyon Script","Snell Roundhand",cursive;   /* names and headings */
+  --serif:"Cormorant Garamond",Georgia,serif;           /* normal text */
+  /* ---- phone safe areas (leave as is) ---- */
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--navy);font-family:var(--serif);font-size:1.25rem;line-height:1.6}
+body.locked{overflow:hidden}
+img{max-width:100%;display:block}
+.script{font-family:var(--script);font-weight:400}
+.strong{font-size:1.6rem;font-weight:600;margin:.3rem 0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* ---------- COVER ---------- */
+.cover{position:fixed;inset:0;height:100dvh;z-index:20;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem;
+  background:linear-gradient(rgba(20,40,55,.35),rgba(20,40,55,.55)),url("../images/cover.jpg") center/cover no-repeat;
+  color:var(--white);transition:transform 1.2s cubic-bezier(.7,0,.2,1),opacity .6s ease .7s}
+.cover.gone{transform:translateY(-100%);opacity:0;pointer-events:none}
+.names{font-size:clamp(3.6rem,16vw,7rem);line-height:1;margin:0;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.names .amp{display:block;font-size:.5em;color:#ecd8a8}
+.orn{color:#ecd8a8;font-size:1.8rem;margin:.6rem 0}
+.cover-date{letter-spacing:.16em;font-size:1.2rem;margin:.2rem 0;text-transform:uppercase}
+.cover-sub{font-style:italic;margin:.2rem 0 1.6rem}
+.btn-open{font:inherit;font-size:1.2rem;letter-spacing:.14em;color:var(--navy);background:#ecd8a8;border:0;border-radius:999px;padding:.75rem 2.8rem;cursor:pointer}
+.btn-open:hover{filter:brightness(1.07)}
+
+/* ---------- MUSIC BUTTON ---------- */
+.music{position:fixed;right:max(1rem,env(safe-area-inset-right,0px));bottom:max(1rem,env(safe-area-inset-bottom,0px));z-index:15;width:3rem;height:3rem;border-radius:50%;border:1px solid var(--gold);background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.music svg{width:1.5rem;height:1.5rem;fill:none;stroke:var(--navy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.music[hidden]{display:none}
+.music .off{display:none}
+.music.muted .off{display:block}
+
+/* ---------- PAGE SECTIONS ---------- */
+.sec{padding:4.5rem 1.5rem;text-align:center}
+.sec.alt{background:var(--mist)}
+.sec>*{max-width:44rem;margin-left:auto;margin-right:auto}
+.sec h2{font-size:clamp(2.6rem,9vw,3.6rem);margin:0 0 1.6rem;color:var(--navy);line-height:1.1}
+.sec h3{font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--gold);margin:0 0 .8rem}
+.welcome{padding-top:5rem}
+.big-names{font-size:clamp(3rem,12vw,4.6rem);margin:0;line-height:1.1}
+.msg{font-style:italic;margin:1rem auto 1.6rem;max-width:30rem}
+.count{display:flex;justify-content:center;gap:1.4rem;margin-top:1.4rem}
+.count div{min-width:4rem}
+.count b{display:block;font-size:2.4rem;font-weight:600;line-height:1.1}
+.count span{font-size:1rem;color:var(--sea)}
+
+.banner img{width:100%;max-width:56rem;height:auto;margin:0 auto}
+
+/* ---------- NAME LISTS ---------- */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:2rem 1.5rem;max-width:44rem}
+.names-list{list-style:none;margin:0 auto;padding:0}
+.names-list li{padding:.2rem 0}
+.names-list.guests{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.2rem 1.5rem;max-width:44rem}
+@media (max-width:520px){.two-col{grid-template-columns:1fr}}
+
+/* ---------- GALLERY ---------- */
+.gallery{columns:3 12rem;column-gap:.8rem;max-width:60rem !important}
+.gallery button{display:block;width:100%;padding:0;margin:0 0 .8rem;border:0;background:none;cursor:zoom-in;break-inside:avoid;border-radius:4px;overflow:hidden}
+.gallery img{width:100%;height:auto;transition:transform .5s ease}
+.gallery button:hover img{transform:scale(1.04)}
+
+/* ---------- WHERE ---------- */
+.btn-map{display:inline-block;margin-top:1.2rem;color:var(--navy);border:1px solid var(--navy);border-radius:999px;padding:.55rem 1.8rem;text-decoration:none}
+.btn-map:hover{background:var(--navy);color:var(--white)}
+
+/* ---------- ENTOURAGE ---------- */
+.entourage{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:2rem 1.5rem;max-width:48rem}
+
+/* ---------- SCHEDULE ---------- */
+.schedule{list-style:none;padding:0;margin:0 auto;max-width:32rem;text-align:left;border-left:1px solid var(--gold)}
+.schedule li{display:flex;gap:1.2rem;padding:.7rem 0 .7rem 1.4rem;position:relative}
+.schedule li::before{content:"";position:absolute;left:-5px;top:1.25rem;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.schedule .t{flex:0 0 6.5rem;color:var(--sea);font-weight:600}
+.schedule small{display:block;font-style:italic}
+
+/* ---------- RSVP FORM ---------- */
+.rsvp-form{max-width:30rem !important;text-align:left;display:flex;flex-direction:column;gap:.5rem}
+.rsvp-form label,.rsvp-form legend{font-weight:600;margin-top:.6rem}
+.rsvp-form input[type=text],.rsvp-form select,.rsvp-form textarea{font:inherit;width:100%;padding:.6rem .8rem;border:1px solid var(--sea);border-radius:6px;background:var(--white);color:var(--navy)}
+.rsvp-form fieldset{border:0;padding:0;margin:0}
+.rsvp-form .choice{display:block;font-weight:400;margin-top:.3rem}
+.rsvp-form .choice input{margin-right:.5rem}
+.rsvp-form .btn-open{background:var(--navy);color:var(--sand);margin-top:1.2rem;align-self:center}
+.rsvp-form .btn-open:disabled{opacity:.6;cursor:wait}
+.rsvp-form [hidden]{display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-status{text-align:center;min-height:1.6rem;margin:.6rem 0 0}
+.form-status.ok{color:#2f6b4a}.form-status.err{color:#a33a3a}
+
+.foot{background:var(--navy);color:var(--sand);text-align:center;padding:2.4rem 1.5rem 5rem;font-style:italic}
+
+/* ---------- PHOTO VIEWER ---------- */
+.lightbox{position:fixed;inset:0;z-index:30;background:rgba(10,20,28,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem}
+.lightbox[hidden]{display:none}
+.lightbox img{max-height:82vh;max-width:96vw;object-fit:contain}
+.lightbox p{color:var(--sand);margin:.8rem 0 0;font-style:italic}
+.lb-close{position:absolute;top:calc(.6rem + env(safe-area-inset-top,0px));right:1rem;font-size:2.6rem;line-height:1;color:var(--white);background:none;border:0;cursor:pointer}
+
+/* =====================================================================
+   RESPONSIVE LAYOUT  (adjusts automatically to phone, tablet and laptop)
+   Edit the breakpoints below if you want to fine tune.
+   ===================================================================== */
+html{-webkit-text-size-adjust:100%}
+.gallery{columns:2}                      /* phones: 2 photo columns */
+.sec{padding-left:max(1.5rem,env(safe-area-inset-left,0px));padding-right:max(1.5rem,env(safe-area-inset-right,0px))}
+
+/* tablets */
+@media (min-width:700px){
+  body{font-size:1.3rem}
+  .sec{padding-top:5.5rem;padding-bottom:5.5rem}
+  .gallery{columns:3}
+  .cover-date{font-size:1.35rem}
+}
+
+/* laptops and desktops */
+@media (min-width:1024px){
+  body{font-size:1.4rem}
+  .sec>*{max-width:52rem}
+  .two-col{max-width:56rem;gap:2rem 4rem}
+  .entourage{max-width:64rem;grid-template-columns:repeat(3,1fr)}
+  .names-list.guests{max-width:60rem;grid-template-columns:repeat(3,1fr)}
+  .gallery{columns:4;max-width:72rem !important}
+  .schedule{max-width:36rem}
+  .rsvp-form{max-width:34rem !important}
+  .count b{font-size:3rem}
+  .count{gap:2.4rem}
+  .banner img{border-radius:4px}
+}
+
+/* short screens such as phones turned sideways */
+@media (max-height:520px){
+  .cover{padding:1rem}
+  .names{font-size:3rem}
+  .names .amp{display:inline;font-size:.6em;margin:0 .3em}
+  .orn{display:none}
+  .cover-sub{margin-bottom:.8rem}
+}
+
+@media (prefers-reduced-motion:reduce){.cover,.gallery img{transition:none}html{scroll-behavior:auto}}
