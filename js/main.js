@@ -100,19 +100,22 @@
     $("gfPay").appendChild(li);
   });
 
-  /* ---------- Countdown ---------- */
+  /* ---------- Countdown (Philippine Time, with seconds) ----------
+     The target is counted in Philippine Time (UTC+8), so every guest sees the
+     same countdown wherever they are. */
   var c = W.countdown, cd = $("count");
-  var target = new Date(c.year, c.month - 1, c.day, c.hour, c.minute, 0);
+  var target = Date.UTC(c.year, c.month - 1, c.day, c.hour - 8, c.minute, 0);
   function tick() {
-    var d = target - new Date();
+    var d = target - Date.now();
     if (d <= 0) { cd.textContent = "Today is the day"; return; }
-    var days = Math.floor(d / 864e5), hrs = Math.floor(d % 864e5 / 36e5), min = Math.floor(d % 36e5 / 6e4);
-    cd.innerHTML = [[days, "days"], [hrs, "hours"], [min, "minutes"]].map(function (x) {
+    var days = Math.floor(d / 864e5), hrs = Math.floor(d % 864e5 / 36e5),
+        min = Math.floor(d % 36e5 / 6e4), sec = Math.floor(d % 6e4 / 1e3);
+    cd.innerHTML = [[days, "days"], [hrs, "hours"], [min, "minutes"], [sec, "seconds"]].map(function (x) {
       return "<div><b>" + x[0] + "</b><span>" + x[1] + "</span></div>";
     }).join("");
   }
   tick();
-  setInterval(tick, 30000);
+  setInterval(tick, 1000);
 
   /* ---------- Photo slider panes ---------- */
   W.photos.forEach(function (p, i) {
