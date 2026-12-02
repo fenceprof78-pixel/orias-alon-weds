@@ -122,6 +122,7 @@
     var f = el("figure", "pane photo"), img = el("img");
     img.src = "images/" + p.file;
     img.alt = p.caption || W.groom + " and " + W.bride + " photo " + (i + 1);
+    img.decoding = "async";
     if (i > 0) img.loading = "lazy";
     f.appendChild(img);
     if (p.caption) f.appendChild(el("figcaption", "", p.caption));
@@ -169,7 +170,12 @@
       if (e.key === "ArrowRight") go(idx + 1);
       else if (e.key === "ArrowLeft") go(idx - 1);
     });
-    window.addEventListener("resize", function () { track.scrollTo({ left: idx * track.clientWidth, behavior: "auto" }); });
+    var lastW = window.innerWidth;
+    window.addEventListener("resize", function () {
+      if (window.innerWidth === lastW) return;      // ignore phone address-bar height changes
+      lastW = window.innerWidth;
+      track.scrollTo({ left: idx * track.clientWidth, behavior: "auto" });
+    });
     mark();
   }
   initSlider($("peopleSlider"));
@@ -255,6 +261,7 @@
     document.body.classList.remove("locked");
     window.scrollTo(0, 0);
     startMusic();
+    setTimeout(function () { $("cover").hidden = true; }, 1600);   // remove the cover so scrolling stays light
   });
   musicBtn.addEventListener("click", function (e) {
     e.stopPropagation();
