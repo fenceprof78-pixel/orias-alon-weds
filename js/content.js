@@ -61,11 +61,6 @@ const WEDDING = {
     // add more lines here
   ],
 
-  /* ---------- 9. SPECIAL GUESTS (one name per line) ---------- */
-  guests: [
-    // add more lines here
-  ],
-
   /* ---------- 10. MAP PICTURE (small map on the "Where" slide) ----------
      Leave "" to hide it. To use another place, open it in Google Maps and use
      Share > Embed a map, then paste only the link that is inside src="...".   */
@@ -108,7 +103,7 @@ const WEDDING = {
     supabaseUrl: "https://rigybbjvyrhhbfylsjzd.supabase.co",
     supabaseAnonKey: "sb_publishable_ALcCHmlERwFszHBy87OGKg_M5S7VU74",
     table: "rsvps",
-    deadline: "Kindly reply on or before December 25, 2026",
+    deadline: "Kindly reply on or before December 20, 2026",
     maxGuests: 5
   },
 
