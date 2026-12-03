@@ -38,37 +38,31 @@ const WEDDING = {
   /* ---------- 6. PARENTS OF THE BRIDE ---------- */
   brideParents: [
     "Mr. Mario S. Orias",      // <-- replace with real name
-    "Mrs. Sirley B. Orias"      // <-- replace with real name
+    "Mrs. Shirley B. Orias"      // <-- replace with real name
   ],
 
   /* ---------- 7. PRINCIPAL SPONSORS - MALE (Ninong) ---------- */
   sponsorsMale: [
-    "Rev. Jeyoung Jung",
-    "Rev. Noel M. Barra",
-    "Rev. Jordan Gatacillo",
-    "Msg. Ruel M. Caballes",
-    "Rev. Ariel Gavarra"
+    "REV. JE YOUNG JUNG",
+    "REV. NOEL M. BARRA",
+    "REV. ARIEL GAVARRA",
+    "REV. JORDAN GATACILLO",
+    "MSG. RUEL M. CABALLES "
     // add more lines here
   ],
 
   /* ---------- 8. PRINCIPAL SPONSORS - FEMALE (Ninang) ---------- */
   sponsorsFemale: [
-    "Hannah Lee",
-    "Zel B. Carinan",
-    "Annie A. Parola",
-    "Gina T. Atole",
-    "Ptr. Generosa P. Fulo"
+    "MRS. HANNAH LEE",
+    "PTRA. GENEROSA P. FULO",
+    "MRS. ANNIE A. PAROLA",
+    "MRS. GINA T. ATOLE",
+    "MRS. HAZEL B. CARINAN"
     // add more lines here
   ],
 
   /* ---------- 9. SPECIAL GUESTS (one name per line) ---------- */
   guests: [
-    "Guest Name One",
-    "Guest Name Two",
-    "Guest Name Three",
-    "Guest Name Four",
-    "Guest Name Five",
-    "Guest Name Six"
     // add more lines here
   ],
 
@@ -81,14 +75,14 @@ const WEDDING = {
      Each group has a title and a list of names. Groups with an empty list
      are hidden automatically. Add, rename or delete groups as you like.     */
   entourage: [
-    { title: "Best Man",          names: ["Name of Best Man"] },
-    { title: "Maid of Honor",     names: ["Name of Maid of Honor"] },
-    { title: "Groomsmen",         names: ["Groomsman One", "Groomsman Two", "Groomsman Three"] },
-    { title: "Bridesmaids",       names: ["Bridesmaid One", "Bridesmaid Two", "Bridesmaid Three"] },
-    { title: "Ring Bearer",       names: ["Name of Ring Bearer"] },
-    { title: "Bible Bearer",      names: [] },
-    { title: "Coin Bearer",       names: [] },
-    { title: "Flower Girls",      names: ["Flower Girl One", "Flower Girl Two"] }
+    { title: "Best Man",          names: ["ALJOHN ALON"] },
+    { title: "Maid of Honor",     names: ["CHRISTINE ORIAS"] },
+    { title: "Groomsmen",         names: ["KEMUEL ALA", "JABEZ EZRA", "JACOB BABASA", "PRINCE VINCE VARGAS"] },
+    { title: "Bridesmaids",       names: ["LYSSA MAE DAVID", "AUBREY CAMAGANAKAN", "ROXANE REMODO", "NICA ALON"] },
+    { title: "Ring Bearer",       names: ["EZEKIEL BAGUS"] },
+    { title: "Bible Bearer",      names: ["LIAN DREW TADURAN"] },
+    { title: "Coin Bearer",       names: ["NATHAN PALACIO"] },
+    { title: "Flower Girls",      names: ["ZEVIE REMODO", "DINA ALON", "KIM BELLA P. LORILLA"] }
   ],
 
   /* ---------- 12. SCHEDULE OF THE DAY ----------
@@ -97,11 +91,10 @@ const WEDDING = {
      note  = small text under it (leave "" for none)
      THE TIMES BELOW ARE SAMPLES - replace them with your real program.       */
   schedule: [
-    { time: "1:00 PM", title: "Guest arrival",   note: "" },
-    { time: "2:00 PM", title: "Wedding ceremony", note: "Parish Church" },
-    { time: "4:00 PM", title: "Reception",        note: "" },
-    { time: "5:00 PM", title: "Dinner",           note: "" },
-    { time: "7:00 PM", title: "Program and dancing", note: "" }
+    { time: "2:45 PM", title: "Guest arrival",   note: "" },
+    { time: "3:00 PM", title: "Wedding ceremony", note: "" },
+    { time: "5:00 PM", title: "Reception",        note: "" },
+    { time: "6:00 PM", title: "Dinner",           note: "" },
   ],
 
   /* ---------- 13. RSVP (connected to Supabase) ----------
@@ -153,7 +146,6 @@ const WEDDING = {
     ideas: [
       { icon: "💰", title: "Monetary gift",       note: "Helps us start our new life together." },
       { icon: "🏡", title: "Home essentials",     note: "Kitchenware, linens and appliances." },
-      { icon: "🌿", title: "Plants and decor",    note: "Something green for our new home." },
       { icon: "🎁", title: "Gift",   note: "Surprise us." }
     ],
     payTitle: "Send a gift online",
