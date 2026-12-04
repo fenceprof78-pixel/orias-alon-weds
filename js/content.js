@@ -29,16 +29,21 @@ const WEDDING = {
   /* ---------- 4. INVITATION MESSAGE (short text under the names) ---------- */
   message: "Together with our families, we joyfully invite you to celebrate our wedding.",
 
+  /* ---------- 4B. OFFICIANT (the pastor who will marry you) ----------
+     Shown on the Welcome slide. Leave officiant as "" to hide it.            */
+  officiantLabel: "Officiating Minister",
+  officiant: "Rev. Barnabas Lee",
+
   /* ---------- 5. PARENTS OF THE GROOM ---------- */
   groomParents: [
-    "Mr. Danilo F. Alon",      // <-- replace with real name
-    "Mrs. Adela C. Alon"      // <-- replace with real name
+    "Mr. Danilo F. Alon",
+    "Mrs. Adela C. Alon"
   ],
 
   /* ---------- 6. PARENTS OF THE BRIDE ---------- */
   brideParents: [
-    "Mr. Mario S. Orias",      // <-- replace with real name
-    "Mrs. Shirley B. Orias"      // <-- replace with real name
+    "Mr. Mario S. Orias",
+    "Mrs. Shirley B. Orias"
   ],
 
   /* ---------- 7. PRINCIPAL SPONSORS - MALE (Ninong) ---------- */
@@ -47,7 +52,7 @@ const WEDDING = {
     "REV. NOEL M. BARRA",
     "REV. ARIEL GAVARRA",
     "REV. JORDAN GATACILLO",
-    "MSG. RUEL M. CABALLES "
+    "MSG. RUEL M. CABALLES"
     // add more lines here
   ],
 
@@ -58,11 +63,6 @@ const WEDDING = {
     "MRS. ANNIE A. PAROLA",
     "MRS. GINA T. ATOLE",
     "MRS. HAZEL B. CARINAN"
-    // add more lines here
-  ],
-
-  /* ---------- 9. SPECIAL GUESTS (one name per line) ---------- */
-  guests: [
     // add more lines here
   ],
 
@@ -88,19 +88,17 @@ const WEDDING = {
   /* ---------- 12. SCHEDULE OF THE DAY ----------
      time  = shown on the left
      title = the event
-     note  = small text under it (leave "" for none)
-     THE TIMES BELOW ARE SAMPLES - replace them with your real program.       */
+     note  = small text under it (leave "" for none)                          */
   schedule: [
-    { time: "2:45 PM", title: "Guest arrival",   note: "" },
+    { time: "2:45 PM", title: "Guest arrival",    note: "" },
     { time: "3:00 PM", title: "Wedding ceremony", note: "" },
     { time: "5:00 PM", title: "Reception",        note: "" },
-    { time: "6:00 PM", title: "Dinner",           note: "" },
+    { time: "6:00 PM", title: "Dinner",           note: "" }
   ],
 
   /* ---------- 13. RSVP (connected to Supabase) ----------
-     Fill these in after you create your Supabase project (see supabase-setup.sql).
        supabaseUrl     = Project URL, e.g. "https://abcdxyz.supabase.co"
-       supabaseAnonKey = the "anon public" key (safe to put here)
+       supabaseAnonKey = the "anon public" / publishable key (safe to put here)
        deadline        = text shown above the form, "" to hide
        maxGuests       = the most people one RSVP can include
      NEVER put the "service_role" key in this file.                          */
@@ -115,8 +113,7 @@ const WEDDING = {
   /* ---------- 14. DRESS CODE ----------
      Everything here shows on the "Dress Code" slide.
      palette = the colors guests should wear (name + color code like "#2f5d46").
-     Add or delete lines in palette freely.
-     THE TEXT BELOW IS A SAMPLE - replace it with your own.                    */
+     Add or delete lines in palette freely.                                    */
   dressCode: {
     title: "Dress Code",
     intro: "We would love to see you in our wedding colors as we celebrate together.",
@@ -138,15 +135,14 @@ const WEDDING = {
   /* ---------- 15. GIFT IDEAS ----------
      ideas    = cards shown on the "Gift Ideas" slide (icon, title, note).
      payments = optional online gift details. Leave the list empty [] to hide it.
-                Example line:  { label: "GCash", detail: "0900 000 0000 (Account Name)" }
-     THE TEXT BELOW IS A SAMPLE - replace it with your own.                    */
+                Example line:  { label: "GCash", detail: "0900 000 0000 (Account Name)" }  */
   gifts: {
     title: "Gift Ideas",
     intro: "Your presence is the greatest gift of all. If you wish to bless us further, here are a few ideas.",
     ideas: [
-      { icon: "💰", title: "Monetary gift",       note: "Helps us start our new life together." },
-      { icon: "🏡", title: "Home essentials",     note: "Kitchenware, linens and appliances." },
-      { icon: "🎁", title: "Gift",   note: "Surprise us." }
+      { icon: "💰", title: "Monetary gift",   note: "Helps us start our new life together." },
+      { icon: "🏡", title: "Home essentials", note: "Kitchenware, linens and appliances." },
+      { icon: "🎁", title: "Gift",            note: "Surprise us." }
     ],
     payTitle: "Send a gift online",
     payments: [
@@ -156,7 +152,7 @@ const WEDDING = {
 
   /* ---------- 16. PHOTO GALLERY (slider) ----------
      file    = picture inside the "images" folder
-     caption = text shown when the photo is opened (leave "" for none)
+     caption = text shown on the photo (leave "" for none)
      Reorder lines to reorder the gallery. Delete a line to remove a photo.   */
   photos: [
     { file: "prenup-banner.jpg", caption: "" },
@@ -175,5 +171,17 @@ const WEDDING = {
   ],
 
   /* ---------- 17. FOOTER TEXT ---------- */
-  footer: "With love and gratitude, Alvin & Joan"
+  footer: "With love and gratitude, Alvin & Joan",
+
+  /* ---------- 18. VISITOR TRACKING (see who opened the invitation) ----------
+     enabled     = true to record visits in your Supabase "visits" table, false to turn it off
+     privacyNote = small line shown at the bottom of the page ("" to hide)
+     Uses the same Supabase URL and key as the RSVP (section 13).
+     To know WHO visited, send each guest their own link made with links.html.
+     Guests with the browser setting "Do Not Track" turned on are not recorded.   */
+  tracking: {
+    enabled: true,
+    table: "visits",
+    privacyNote: "This invitation keeps a simple record of visits so we know who has seen it."
+  }
 };
