@@ -43,6 +43,8 @@ h2,h3,h4,p,ul,ol{margin-top:0}
 .names .amp{display:block;font-size:.5em;color:var(--gold-l)}
 .orn{color:var(--gold);font-size:1.8rem;margin:.6rem 0}
 .cover .orn{color:var(--gold-l)}
+.cover-guest{font-size:1.5rem;font-style:italic;color:var(--gold-l);margin:0 0 .6rem}
+.cover-guest[hidden]{display:none}
 .cover-date{letter-spacing:.16em;font-size:1.2rem;margin:.2rem 0;text-transform:uppercase}
 .cover-sub{font-style:italic;margin:.2rem 0 1.6rem}
 .btn-open{font:inherit;font-size:1.2rem;letter-spacing:.14em;color:var(--forest);background:var(--gold-l);border:0;border-radius:999px;padding:.75rem 2.8rem;cursor:pointer}
@@ -81,6 +83,10 @@ h2,h3,h4,p,ul,ol{margin-top:0}
 /* ---------- WELCOME ---------- */
 .eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:1rem;color:var(--gold-l);margin-bottom:.4rem}
 .big-names{font-size:clamp(3.4rem,14vw,6rem);margin:0;line-height:1.1}
+.officiant{margin:1rem 0 0}
+.officiant[hidden]{display:none}
+.officiant span{display:block;letter-spacing:.2em;text-transform:uppercase;font-size:.9rem;color:var(--gold-l)}
+.officiant strong{display:block;font-size:1.5rem;font-weight:600;font-style:italic}
 .count{display:flex;justify-content:center;gap:1rem;margin-top:1.2rem}
 .count div{min-width:3.6rem}
 .count b{font-variant-numeric:tabular-nums}
@@ -116,7 +122,6 @@ h2,h3,h4,p,ul,ol{margin-top:0}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 1.5rem}
 .names-list{list-style:none;margin:0;padding:0}
 .names-list li{padding:.15rem 0}
-.names-list.guests{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.1rem 1.2rem}
 .entourage{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1.4rem 1.2rem}
 @media (max-width:520px){.two-col{grid-template-columns:1fr}#dress .two-col{grid-template-columns:1fr 1fr;gap:1rem;font-size:1.05rem}}
 
@@ -161,6 +166,8 @@ h2,h3,h4,p,ul,ol{margin-top:0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .form-status{text-align:center;min-height:1.6rem;margin:.5rem 0 0}
 .form-status.ok{color:#2a6a40}.form-status.err{color:#a33a3a}
+.privacy{margin:.8rem 0 0;font-size:.85rem;opacity:.7;max-width:26rem}
+.privacy:empty{display:none}
 .foot{margin-top:1.6rem;font-style:italic;color:var(--emerald);max-width:30rem}
 
 /* =====================================================================
