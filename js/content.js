@@ -71,7 +71,8 @@ const WEDDING = {
      Share > Embed a map, then paste only the link that is inside src="...".   */
   mapEmbed: "https://www.google.com/maps?q=13.6946811,123.4790075&z=17&output=embed",
 
-  /* ---------- 11. ENTOURAGE ----------
+  /* ---------- 11. REST OF THE ENTOURAGE ----------
+     Shown in the "Secondary Sponsors" tab, underneath the secondary sponsors.
      Arranged like a printed invitation, from top to bottom, in the order shown.
      Each row has a "left" box (groom's side) and a "right" box (bride's side).
      A row with only "left" (or only "right") is shown in the center.
@@ -95,7 +96,7 @@ const WEDDING = {
   ],
 
   /* ---------- 11B. SECONDARY SPONSORS ----------
-     Same rules as the entourage above. Shown in the "Secondary Sponsors" tab.   */
+     Same rules as the entourage above. Shown FIRST in the "Secondary Sponsors" tab.   */
   secondarySponsors: [
     { left:  { title: "Candle", subtitle: "To light our path",          names: ["JANINE BORDEOS", "KENNETH BORROMEO"] },
       right: { title: "Veil",   subtitle: "To cloth us as one",         names: ["MAYONE GAVIOLA", "JOHN MARK ORIAS"] } },
