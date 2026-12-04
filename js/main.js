@@ -52,15 +52,26 @@
   fillList("sponsorsMale", W.sponsorsMale);
   fillList("sponsorsFemale", W.sponsorsFemale);
 
-  /* ---------- Entourage ---------- */
-  W.entourage.forEach(function (g) {
-    if (!g.names || !g.names.length) return;
-    var d = el("div"), ul = el("ul", "names-list");
-    d.appendChild(el("h3", "", g.title));
-    g.names.forEach(function (n) { ul.appendChild(el("li", "", n)); });
-    d.appendChild(ul);
-    $("entourage").appendChild(d);
-  });
+  /* ---------- Entourage and Secondary Sponsors (rows of left + right boxes) ---------- */
+  function renderRows(rows, container) {
+    (rows || []).forEach(function (row) {
+      var boxes = row.names ? [row] : [row.left, row.right];      // old one-box format still works
+      boxes = boxes.filter(function (g) { return g && g.names && g.names.length; });
+      if (!boxes.length) return;
+      var r = el("div", "row2" + (boxes.length === 1 ? " one" : ""));
+      boxes.forEach(function (g) {
+        var d = el("div"), ul = el("ul", "names-list");
+        d.appendChild(el("h3", "", g.title));
+        if (g.subtitle) d.appendChild(el("p", "sub", g.subtitle));
+        g.names.forEach(function (n) { ul.appendChild(el("li", "", n)); });
+        d.appendChild(ul);
+        r.appendChild(d);
+      });
+      container.appendChild(r);
+    });
+  }
+  renderRows(W.entourage, $("entourage"));
+  renderRows(W.secondarySponsors, $("secondary"));
 
   /* ---------- Schedule ---------- */
   W.schedule.forEach(function (e) {
