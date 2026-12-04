@@ -8,6 +8,10 @@
   var $ = function (id) { return document.getElementById(id); };
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Guest name from a personal link, e.g. index.html?guest=Maria%20Santos */
+  var guest = "";
+  try { guest = (new URLSearchParams(window.location.search).get("guest") || "").trim().slice(0, 80); } catch (e) {}
+
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -23,12 +27,18 @@
   $("coverGroom").textContent = W.groom;
   $("coverBride").textContent = W.bride;
   $("coverDate").textContent = W.dateText;
+  if (guest) { $("coverGuest").textContent = "Dear " + guest + ","; $("coverGuest").hidden = false; }
   $("wGroom").textContent = W.groom;
   $("wBride").textContent = W.bride;
   $("wMsg").textContent = W.message;
   $("wDate").textContent = W.dateText;
   $("wTime").textContent = W.timeText;
   $("wTime").hidden = !W.timeText;
+  if (W.officiant) {
+    $("offLabel").textContent = W.officiantLabel || "";
+    $("offName").textContent = W.officiant;
+    $("officiant").hidden = false;
+  }
   $("vName").textContent = W.venueName;
   $("vLine2").textContent = W.venueLine2;
   $("vLine3").textContent = W.venueLine3;
@@ -41,7 +51,6 @@
   fillList("brideParents", W.brideParents);
   fillList("sponsorsMale", W.sponsorsMale);
   fillList("sponsorsFemale", W.sponsorsFemale);
-  fillList("guests", W.guests);
 
   /* ---------- Entourage ---------- */
   W.entourage.forEach(function (g) {
@@ -134,7 +143,7 @@
     var track = root.querySelector(".track"), n = track.children.length;
     var tabs = [].slice.call(root.querySelectorAll(".tabs [data-go]"));
     var prev = root.querySelector(".prev"), next = root.querySelector(".next");
-    var dotsBox = root.querySelector(".sdots"), dots = [], idx = 0, raf;
+    var dotsBox = root.querySelector(".sdots"), dots = [], idx = 0, raf, lockUntil = 0;
 
     if (dotsBox) {
       for (var i = 0; i < n; i++) {
@@ -153,6 +162,7 @@
     }
     function go(i) {
       idx = Math.max(0, Math.min(n - 1, i));
+      lockUntil = reduceMotion ? 0 : Date.now() + 700;   // let the slide animation finish before reading the position
       track.scrollTo({ left: idx * track.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
       mark();
     }
@@ -162,6 +172,7 @@
     track.addEventListener("scroll", function () {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(function () {
+        if (Date.now() < lockUntil) return;
         var i = Math.round(track.scrollLeft / track.clientWidth);
         if (i !== idx) { idx = i; mark(); }
       });
@@ -202,6 +213,17 @@
 
   /* ---------- RSVP (saves to Supabase through its REST API) ---------- */
   var R = W.rsvp, form = $("rsvpForm"), statusEl = $("rStatus"), submitBtn = $("rSubmit");
+  if (guest) $("rName").value = guest;
+
+  /* Sends one row to a Supabase table (used by the RSVP form and by visit tracking) */
+  function sbPost(table, row, keepalive) {
+    var headers = { "Content-Type": "application/json", "apikey": R.supabaseAnonKey, "Prefer": "return=minimal" };
+    // Old-style keys (start with "eyJ") also go in Authorization.
+    // New "sb_publishable_..." keys must NOT be sent there.
+    if (R.supabaseAnonKey.indexOf("eyJ") === 0) headers["Authorization"] = "Bearer " + R.supabaseAnonKey;
+    return fetch(R.supabaseUrl.replace(/\/$/, "") + "/rest/v1/" + table,
+      { method: "POST", headers: headers, body: JSON.stringify(row), keepalive: !!keepalive });
+  }
   $("rsvpDeadline").textContent = R.deadline;
   $("rsvpDeadline").hidden = !R.deadline;
   var sel = $("rGuests");
@@ -219,12 +241,8 @@
     if (!R.supabaseUrl || !R.supabaseAnonKey) { say("RSVP is not open yet. Please check back soon.", false); return; }
     var attending = form.attending.value === "yes";
     var row = { name: name, attending: attending, guests: attending ? parseInt(sel.value, 10) : 0, message: $("rMsg").value.trim() || null };
-    var headers = { "Content-Type": "application/json", "apikey": R.supabaseAnonKey, "Prefer": "return=minimal" };
-    // Old-style keys (start with "eyJ") also go in Authorization.
-    // New "sb_publishable_..." keys must NOT be sent there.
-    if (R.supabaseAnonKey.indexOf("eyJ") === 0) headers["Authorization"] = "Bearer " + R.supabaseAnonKey;
     submitBtn.disabled = true; say("Sending...", true);
-    fetch(R.supabaseUrl.replace(/\/$/, "") + "/rest/v1/" + R.table, { method: "POST", headers: headers, body: JSON.stringify(row) })
+    sbPost(R.table, row)
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         form.reset(); syncGuests();
@@ -233,6 +251,37 @@
       .catch(function (err) { console.error("RSVP failed:", err); say("Sorry, your RSVP could not be sent. Please try again.", false); })
       .then(function () { setTimeout(function () { submitBtn.disabled = false; }, 4000); });
   });
+
+  /* ---------- Visitor tracking (who opened the invitation) ----------
+     Records a "view" when the page loads and an "open" when the guest taps Open.
+     Stored in your Supabase "visits" table. Settings: js/content.js, section 18. */
+  var T = W.tracking || {};
+  function visitorId() {
+    try {
+      var v = localStorage.getItem("vid");
+      if (!v) { v = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2); localStorage.setItem("vid", v); }
+      return v;
+    } catch (e) { return null; }
+  }
+  function track(eventName) {
+    if (!T.enabled || !R.supabaseUrl || !R.supabaseAnonKey) return;
+    if (navigator.doNotTrack === "1") return;
+    var ua = navigator.userAgent || "", tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    sbPost(T.table || "visits", {
+      event: eventName,
+      guest: guest || null,
+      visitor_id: visitorId(),
+      referrer: (document.referrer || "").slice(0, 300) || null,
+      device: /Mobi|Android|iPhone|iPad/i.test(ua) ? "mobile" : "desktop",
+      user_agent: ua.slice(0, 300),
+      language: (navigator.language || "").slice(0, 20),
+      timezone: tz.slice(0, 60),
+      screen: window.innerWidth + "x" + window.innerHeight
+    }, true).catch(function () {});
+  }
+  $("privacy").textContent = (T.enabled && T.privacyNote) ? T.privacyNote : "";
+  track("view");
 
   /* ---------- Music: starts automatically ----------
      Browsers only allow sound after the visitor taps or clicks something.
@@ -261,6 +310,7 @@
     document.body.classList.remove("locked");
     window.scrollTo(0, 0);
     startMusic();
+    track("open");
     setTimeout(function () { $("cover").hidden = true; }, 1600);   // remove the cover so scrolling stays light
   });
   musicBtn.addEventListener("click", function (e) {
