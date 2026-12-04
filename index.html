@@ -72,24 +72,30 @@
     </div>
   </section>
 
-  <!-- ================= SLIDE 3: OUR LOVED ONES (sliding section) =================
+  <!-- ================= SLIDE 3: BRIDAL ENTOURAGE (sliding section) =================
        ONE slide that holds 4 panels you can swipe or tap through:
-         Parents  |  Principal Sponsors  |  Entourage  |  Secondary Sponsors
-       The names come from js/content.js. To rename a tab, edit the button text below.
+         Officiating Minister  |  Parents  |  Principal Sponsors  |  Secondary Sponsors
+       The names come from js/content.js. To rename a tab or the heading, edit the text here.
        Keep the 4 buttons in the same order as the 4 panels. -->
-  <section class="slide mint" id="people" data-title="Our Loved Ones">
-    <h2 class="script">Our Loved Ones</h2>
+  <section class="slide mint" id="people" data-title="Bridal Entourage">
+    <h2 class="script">Bridal Entourage</h2>
     <div class="slider people" id="peopleSlider">
       <div class="tabs" role="tablist" aria-label="Choose a group">
-        <button type="button" role="tab" data-go="0">Parents</button>
-        <button type="button" role="tab" data-go="1">Principal Sponsors</button>
-        <button type="button" role="tab" data-go="2">Entourage</button>
+        <button type="button" role="tab" data-go="0">Officiating Minister</button>
+        <button type="button" role="tab" data-go="1">Parents</button>
+        <button type="button" role="tab" data-go="2">Principal Sponsors</button>
         <button type="button" role="tab" data-go="3">Secondary Sponsors</button>
       </div>
       <div class="stage">
         <div class="track">
 
-          <!-- PANEL 1: PARENTS (names: groomParents, brideParents) -->
+          <!-- PANEL 1: OFFICIATING MINISTER (names: officiantLabel, officiant) -->
+          <div class="pane" tabindex="0" aria-label="Officiating Minister"><div class="pane-in">
+            <h3 id="pOffLabel"></h3>
+            <p class="big-name" id="pOffName"></p>
+          </div></div>
+
+          <!-- PANEL 2: PARENTS (names: groomParents, brideParents) -->
           <div class="pane" tabindex="0" aria-label="Parents"><div class="pane-in">
             <div class="two-col">
               <div><h3>Parents of the Groom</h3><ul class="names-list" id="groomParents"></ul></div>
@@ -97,7 +103,7 @@
             </div>
           </div></div>
 
-          <!-- PANEL 2: PRINCIPAL SPONSORS (names: sponsorsMale, sponsorsFemale) -->
+          <!-- PANEL 3: PRINCIPAL SPONSORS (names: sponsorsMale, sponsorsFemale) -->
           <div class="pane" tabindex="0" aria-label="Principal Sponsors"><div class="pane-in">
             <div class="two-col">
               <div><h3>Ninong</h3><ul class="names-list" id="sponsorsMale"></ul></div>
@@ -105,16 +111,13 @@
             </div>
           </div></div>
 
-          <!-- PANEL 3: ENTOURAGE (rows: entourage) -->
-          <div class="pane" tabindex="0" aria-label="Entourage"><div class="pane-in">
-            <div class="rows" id="entourage"></div>
-          </div></div>
-
-          <!-- PANEL 4: SECONDARY SPONSORS (rows: secondarySponsors) -->
+          <!-- PANEL 4: SECONDARY SPONSORS, then the rest of the entourage underneath
+               (rows: secondarySponsors first, then entourage) -->
           <div class="pane" tabindex="0" aria-label="Secondary Sponsors"><div class="pane-in">
             <div class="rows" id="secondary"></div>
+            <p class="divider" aria-hidden="true">❦</p>
+            <div class="rows" id="entourage"></div>
           </div></div>
-
 
         </div>
         <button class="arrow prev" type="button" aria-label="Previous group">&#8249;</button>
