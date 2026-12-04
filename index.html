@@ -73,10 +73,10 @@
   </section>
 
   <!-- ================= SLIDE 3: OUR LOVED ONES (sliding section) =================
-       ONE slide that holds 3 panels you can swipe or tap through:
-         Parents  |  Principal Sponsors  |  Entourage
+       ONE slide that holds 4 panels you can swipe or tap through:
+         Parents  |  Principal Sponsors  |  Entourage  |  Secondary Sponsors
        The names come from js/content.js. To rename a tab, edit the button text below.
-       Keep the 3 buttons in the same order as the 3 panels. -->
+       Keep the 4 buttons in the same order as the 4 panels. -->
   <section class="slide mint" id="people" data-title="Our Loved Ones">
     <h2 class="script">Our Loved Ones</h2>
     <div class="slider people" id="peopleSlider">
@@ -84,6 +84,7 @@
         <button type="button" role="tab" data-go="0">Parents</button>
         <button type="button" role="tab" data-go="1">Principal Sponsors</button>
         <button type="button" role="tab" data-go="2">Entourage</button>
+        <button type="button" role="tab" data-go="3">Secondary Sponsors</button>
       </div>
       <div class="stage">
         <div class="track">
@@ -104,9 +105,14 @@
             </div>
           </div></div>
 
-          <!-- PANEL 3: ENTOURAGE (groups: entourage) -->
+          <!-- PANEL 3: ENTOURAGE (rows: entourage) -->
           <div class="pane" tabindex="0" aria-label="Entourage"><div class="pane-in">
-            <div class="entourage" id="entourage"></div>
+            <div class="rows" id="entourage"></div>
+          </div></div>
+
+          <!-- PANEL 4: SECONDARY SPONSORS (rows: secondarySponsors) -->
+          <div class="pane" tabindex="0" aria-label="Secondary Sponsors"><div class="pane-in">
+            <div class="rows" id="secondary"></div>
           </div></div>
 
 
