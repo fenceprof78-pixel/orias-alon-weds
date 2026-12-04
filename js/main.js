@@ -39,6 +39,8 @@
     $("offName").textContent = W.officiant;
     $("officiant").hidden = false;
   }
+  $("pOffLabel").textContent = W.officiantLabel || "Officiating Minister";
+  $("pOffName").textContent = W.officiant || "";
   $("vName").textContent = W.venueName;
   $("vLine2").textContent = W.venueLine2;
   $("vLine3").textContent = W.venueLine3;
