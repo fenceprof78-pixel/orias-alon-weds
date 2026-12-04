@@ -101,7 +101,14 @@ h2,h3,h4,p,ul,ol{margin-top:0}
 .track::-webkit-scrollbar{display:none}
 .pane{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;display:flex;flex-direction:column;padding:.4rem 2.8rem}
 .pane-in{margin:auto;width:100%}
-.people .track{height:clamp(19rem,56vh,32rem);height:clamp(19rem,56svh,32rem);background:rgba(255,255,255,.55);border:1px solid var(--sage)}
+.people .track{height:clamp(19rem,56vh,32rem);height:clamp(19rem,56svh,32rem);background:#f3f8f3;border:1px solid var(--sage)}
+/* soft shadows at the top/bottom of a panel show that it can be scrolled */
+.people .pane{scrollbar-width:thin;scrollbar-color:var(--sage) transparent;
+  background:
+    linear-gradient(#f3f8f3 30%,rgba(243,248,243,0)) top/100% 2.2rem no-repeat local,
+    linear-gradient(rgba(243,248,243,0),#f3f8f3 70%) bottom/100% 2.2rem no-repeat local,
+    radial-gradient(farthest-side at 50% 0,rgba(31,61,46,.22),rgba(31,61,46,0)) top/100% .7rem no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%,rgba(31,61,46,.22),rgba(31,61,46,0)) bottom/100% .7rem no-repeat scroll}
 .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--gold);background:var(--forest);color:var(--gold-l);font-size:1.7rem;line-height:1;padding:0 0 .15rem;cursor:pointer}
 .arrow.prev{left:.3rem}.arrow.next{right:.3rem}
 .arrow:disabled{opacity:.3;cursor:default}
@@ -122,7 +129,11 @@ h2,h3,h4,p,ul,ol{margin-top:0}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 1.5rem}
 .names-list{list-style:none;margin:0;padding:0}
 .names-list li{padding:.15rem 0}
-.entourage{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1.4rem 1.2rem}
+.rows .row2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.2rem;margin-bottom:1.5rem}
+.rows .row2:last-child{margin-bottom:0}
+.rows .row2.one{grid-template-columns:1fr;justify-items:center}
+.sub{font-size:.9rem;font-style:italic;margin:-.3rem 0 .5rem;opacity:.85}
+@media (max-width:520px){.rows li{font-size:.98rem;line-height:1.4}.rows h3{font-size:.95rem;letter-spacing:.08em}.people .arrow{display:none}.people .pane{padding:.4rem 1.1rem}}
 @media (max-width:520px){.two-col{grid-template-columns:1fr}#dress .two-col{grid-template-columns:1fr 1fr;gap:1rem;font-size:1.05rem}}
 
 /* ---------- SCHEDULE ---------- */
