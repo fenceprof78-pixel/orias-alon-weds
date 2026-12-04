@@ -19,6 +19,8 @@
      To change the cover picture, replace images/cover.jpg (keep the same file name). -->
 <section class="cover" id="cover" aria-label="Invitation cover">
   <div class="cover-inner">
+    <!-- Shows "Dear <name>," when the guest opens their own link (see links.html) -->
+    <p class="cover-guest" id="coverGuest" hidden></p>
     <h1 class="names script"><span id="coverGroom"></span><span class="amp">&amp;</span><span id="coverBride"></span></h1>
     <p class="orn" aria-hidden="true">❦</p>
     <p class="cover-date" id="coverDate"></p>
@@ -49,6 +51,8 @@
     <p class="msg" id="wMsg"></p>
     <p class="strong" id="wDate"></p>
     <p id="wTime"></p>
+    <!-- Officiant: text comes from js/content.js (officiantLabel, officiant) -->
+    <p class="officiant" id="officiant" hidden><span id="offLabel"></span><strong id="offName"></strong></p>
     <div class="count" id="count" role="timer" aria-label="Countdown to the wedding"></div>
     <!-- EDIT: small label under the countdown -->
     <p class="count-note">Philippine Time (PHT)</p>
@@ -69,10 +73,10 @@
   </section>
 
   <!-- ================= SLIDE 3: OUR LOVED ONES (sliding section) =================
-       ONE slide that holds 4 panels you can swipe or tap through:
-         Parents  |  Principal Sponsors  |  Entourage  |  Special Guests
+       ONE slide that holds 3 panels you can swipe or tap through:
+         Parents  |  Principal Sponsors  |  Entourage
        The names come from js/content.js. To rename a tab, edit the button text below.
-       Keep the 4 buttons in the same order as the 4 panels. -->
+       Keep the 3 buttons in the same order as the 3 panels. -->
   <section class="slide mint" id="people" data-title="Our Loved Ones">
     <h2 class="script">Our Loved Ones</h2>
     <div class="slider people" id="peopleSlider">
@@ -80,7 +84,6 @@
         <button type="button" role="tab" data-go="0">Parents</button>
         <button type="button" role="tab" data-go="1">Principal Sponsors</button>
         <button type="button" role="tab" data-go="2">Entourage</button>
-        <button type="button" role="tab" data-go="3">Special Guests</button>
       </div>
       <div class="stage">
         <div class="track">
@@ -106,10 +109,6 @@
             <div class="entourage" id="entourage"></div>
           </div></div>
 
-          <!-- PANEL 4: SPECIAL GUESTS (names: guests) -->
-          <div class="pane" tabindex="0" aria-label="Special Guests"><div class="pane-in">
-            <ul class="names-list guests" id="guests"></ul>
-          </div></div>
 
         </div>
         <button class="arrow prev" type="button" aria-label="Previous group">&#8249;</button>
@@ -193,6 +192,7 @@
       <p class="form-status" id="rStatus" role="status" aria-live="polite"></p>
     </form>
     <footer class="foot" id="foot"></footer>
+    <p class="privacy" id="privacy"></p>
   </section>
 </main>
 
