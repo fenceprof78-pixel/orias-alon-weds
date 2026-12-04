@@ -72,17 +72,36 @@ const WEDDING = {
   mapEmbed: "https://www.google.com/maps?q=13.6946811,123.4790075&z=17&output=embed",
 
   /* ---------- 11. ENTOURAGE ----------
-     Each group has a title and a list of names. Groups with an empty list
-     are hidden automatically. Add, rename or delete groups as you like.     */
+     Arranged like a printed invitation, from top to bottom, in the order shown.
+     Each row has a "left" box (groom's side) and a "right" box (bride's side).
+     A row with only "left" (or only "right") is shown in the center.
+     A box with an empty names list [] is hidden.
+     To add a person: copy a name line and change it. Keep the commas between names.
+     "subtitle" is optional small text under the title (leave it out if not needed).  */
   entourage: [
-    { title: "Best Man",          names: ["ALJOHN ALON"] },
-    { title: "Maid of Honor",     names: ["CHRISTINE ORIAS"] },
-    { title: "Groomsmen",         names: ["KEMUEL ALA", "JABEZ EZRA", "JACOB BABASA", "PRINCE VINCE VARGAS"] },
-    { title: "Bridesmaids",       names: ["LYSSA MAE DAVID", "AUBREY CAMAGANAKAN", "ROXANE REMODO", "NICA ALON"] },
-    { title: "Ring Bearer",       names: ["EZEKIEL BAGUS"] },
-    { title: "Bible Bearer",      names: ["LIAN DREW TADURAN"] },
-    { title: "Coin Bearer",       names: ["NATHAN PALACIO"] },
-    { title: "Flower Girls",      names: ["ZEVIE REMODO", "DINA ALON", "KIM BELLA P. LORILLA"] }
+    { left:  { title: "Best Man",    names: ["ALJOHN ALON"] },
+      right: { title: "Maid of Honor", names: ["CHRISTINE ORIAS"] } },
+
+    { left:  { title: "Groomsmen",   names: ["KEMUEL ALA", "JABEZ EZRA", "JACOB BABASA", "PRINCE VINCE VARGAS", "ANTHONY TAÑO"] },
+      right: { title: "Bridesmaids", names: ["LYSSA MAE DAVID", "AUBREY CAMAGANAKAN", "ROXANE REMODO", "NICA ALON", "KRIEZEL BORROMEO"] } },
+
+    { left:  { title: "Ring Bearer",  names: ["EZEKIEL BAGUS"] },
+      right: { title: "Flower Girls", names: ["ZEVIE REMODO", "DINA ALON", "KIM BELLA P. LORILLA"] } },
+
+    { left:  { title: "Bible Bearer", names: ["LIAN DREW TADURAN"] },
+      right: { title: "Coin Bearer",  names: ["NATHAN PALACIO"] } },
+
+    { left:  { title: "Emcee", names: ["APRIL JOY FERNANDEZ", "PTR. JANUS GODWIN LIBUT"] } }
+  ],
+
+  /* ---------- 11B. SECONDARY SPONSORS ----------
+     Same rules as the entourage above. Shown in the "Secondary Sponsors" tab.   */
+  secondarySponsors: [
+    { left:  { title: "Candle", subtitle: "To light our path",          names: ["JANINE BORDEOS", "KENNETH BORROMEO"] },
+      right: { title: "Veil",   subtitle: "To cloth us as one",         names: ["MAYONE GAVIOLA", "JOHN MARK ORIAS"] } },
+
+    { left:  { title: "Cord",   subtitle: "To bind us together",        names: ["JUVY BINAYA", "JERIC VARGAS"] },
+      right: { title: "Ribbon", subtitle: "To add color in our life",   names: ["LEIZEL CANDELARIA", "JOSE LOVITE"] } }
   ],
 
   /* ---------- 12. SCHEDULE OF THE DAY ----------
