@@ -52,7 +52,8 @@ const WEDDING = {
     "REV. NOEL M. BARRA",
     "REV. ARIEL GAVARRA",
     "REV. JORDAN GATACILLO",
-    "MSG. RUEL M. CABALLES"
+    "MSG. RUEL M. CABALLES",
+     "MR. ALDREN BARANDA"
     // add more lines here
   ],
 
@@ -62,7 +63,8 @@ const WEDDING = {
     "PTRA. GENEROSA P. FULO",
     "MRS. ANNIE A. PAROLA",
     "MRS. GINA T. ATOLE",
-    "MRS. HAZEL B. CARINAN"
+    "MRS. HAZEL B. CARINAN",
+     "MRS. LOURDES CARIÑO"
     // add more lines here
   ],
 
