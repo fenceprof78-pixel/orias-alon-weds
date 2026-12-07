@@ -129,7 +129,7 @@ const WEDDING = {
     supabaseAnonKey: "sb_publishable_ALcCHmlERwFszHBy87OGKg_M5S7VU74",
     table: "rsvps",
     deadline: "Kindly reply on or before December 20, 2026",
-    maxGuests: 5
+    maxGuests: 2
   },
 
   /* ---------- 14. DRESS CODE ----------
