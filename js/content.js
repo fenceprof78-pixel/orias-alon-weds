@@ -36,14 +36,14 @@ const WEDDING = {
 
   /* ---------- 5. PARENTS OF THE GROOM ---------- */
   groomParents: [
-    "Mr. Danilo F. Alon",
-    "Mrs. Adela C. Alon"
+    "MR. DANILO F. ALON",
+    "MRS. ADELA C. ALON"
   ],
 
   /* ---------- 6. PARENTS OF THE BRIDE ---------- */
   brideParents: [
-    "Mr. Mario S. Orias",
-    "Mrs. Shirley B. Orias"
+    "MR. MARIO S. ORIAS",
+    "MRS. SHIRLEY B. ORIAS"
   ],
 
   /* ---------- 7. PRINCIPAL SPONSORS - MALE (Ninong) ---------- */
@@ -129,7 +129,10 @@ const WEDDING = {
     supabaseAnonKey: "sb_publishable_ALcCHmlERwFszHBy87OGKg_M5S7VU74",
     table: "rsvps",
     deadline: "Kindly reply on or before December 20, 2026",
-    maxGuests: 2
+    maxGuests: 2,
+    // After this date the form stays open, but the line above the form changes to lateText.
+    deadlineDate: { year: 2026, month: 12, day: 20 },
+    lateText: "Our reply date has passed, but you can still let us know."
   },
 
   /* ---------- 14. DRESS CODE ----------
@@ -150,7 +153,7 @@ const WEDDING = {
     menTitle: "Gentlemen",
     men: "Barong Tagalog or polo with slacks in neutral or green tones.",
     womenTitle: "Ladies",
-    women: "Dress, terno  in any of the colors above.",
+    women: "A dress or terno in any of the colors above.",
     note: "Kindly avoid white and ivory so our bride stands out."
   },
 
@@ -164,7 +167,7 @@ const WEDDING = {
     ideas: [
       { icon: "💰", title: "Monetary gift",   note: "Helps us start our new life together." },
       { icon: "🏡", title: "Home essentials", note: "Kitchenware, linens and appliances." },
-      { icon: "🎁", title: "Gift",            note: "Surprise us." }
+      { icon: "🎁", title: "A thoughtful surprise", note: "Anything chosen with love." }
     ],
     payTitle: "Send a gift online",
     payments: [
