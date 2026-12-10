@@ -129,7 +129,10 @@
   var target = Date.UTC(c.year, c.month - 1, c.day, c.hour - 8, c.minute, 0);
   function tick() {
     var d = target - Date.now();
-    if (d <= 0) { cd.textContent = "Today is the day"; return; }
+    if (d <= 0) {
+      cd.textContent = (-d < 864e5) ? "Today is the day" : "Thank you for celebrating with us";
+      return;
+    }
     var days = Math.floor(d / 864e5), hrs = Math.floor(d % 864e5 / 36e5),
         min = Math.floor(d % 36e5 / 6e4), sec = Math.floor(d % 6e4 / 1e3);
     cd.innerHTML = [[days, "days"], [hrs, "hours"], [min, "minutes"], [sec, "seconds"]].map(function (x) {
@@ -168,6 +171,9 @@
       }
     }
     function mark() {
+      [].forEach.call(track.children, function (p, k) {   // hidden panes can't be reached with Tab
+        if (k === idx) p.removeAttribute("inert"); else p.setAttribute("inert", "");
+      });
       tabs.forEach(function (t, k) { t.classList.toggle("on", k === idx); t.setAttribute("aria-selected", k === idx); });
       dots.forEach(function (d, k) { d.classList.toggle("on", k === idx); });
       if (prev) prev.disabled = idx === 0;
@@ -239,6 +245,10 @@
   }
   $("rsvpDeadline").textContent = R.deadline;
   $("rsvpDeadline").hidden = !R.deadline;
+  if (R.deadlineDate && Date.now() > Date.UTC(R.deadlineDate.year, R.deadlineDate.month - 1, R.deadlineDate.day, 15, 59, 59)) {
+    $("rsvpDeadline").textContent = R.lateText || "Our reply date has passed, but you can still let us know.";
+    $("rsvpDeadline").hidden = false;
+  }
   var sel = $("rGuests");
   for (var g = 1; g <= R.maxGuests; g++) { var o = el("option", "", g); o.value = g; sel.appendChild(o); }
   function syncGuests() { $("guestsWrap").hidden = form.attending.value === "no"; }
@@ -301,6 +311,9 @@
      So we try to play when the page loads, and if the browser says no, the
      music starts on the visitor's first tap/click/key press (the "Open"
      button on the cover counts). */
+  /* While the cover is showing, the page behind it cannot be reached with Tab or a screen reader */
+  var behind = [].slice.call(document.querySelectorAll(".slide, #pageNav"));
+  behind.forEach(function (n) { n.setAttribute("inert", ""); });
   var bgm = $("bgm"), musicBtn = $("musicBtn"), wantMusic = true;
   bgm.volume = 0.6;
   function setBtn(playing) {
@@ -321,7 +334,9 @@
   $("openBtn").addEventListener("click", function () {
     $("cover").classList.add("gone");
     document.body.classList.remove("locked");
+    behind.forEach(function (n) { n.removeAttribute("inert"); });
     window.scrollTo(0, 0);
+    var first = $("welcome"); first.setAttribute("tabindex", "-1"); first.focus({ preventScroll: true });
     startMusic();
     track("open");
     setTimeout(function () { $("cover").hidden = true; }, 1600);   // remove the cover so scrolling stays light
@@ -334,4 +349,32 @@
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) bgm.pause(); else if (wantMusic) startMusic();
   });
+
+  /* ---------- Gentle animations (skipped when the visitor prefers reduced motion) ----------
+     Sections fade up as they scroll into view, a thin line shows how far down the page you are.
+     To turn all of this off, delete everything from here to the end of this file's last block. */
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("anim");
+    var targets = [].slice.call(document.querySelectorAll(".slide > *:not(.schedule):not(.swatches):not(.cards), .schedule li, .swatches li, .cards li"));
+    var welcomeT = [];
+    var ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); ro.unobserve(en.target); } });
+    }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+    targets.forEach(function (t) {
+      var sibs = t.parentNode.children, k = Math.min([].indexOf.call(sibs, t), 6);
+      t.classList.add("rv");
+      if (t.closest("#welcome")) { t.style.setProperty("--d", (0.55 + k * 0.14) + "s"); welcomeT.push(t); }
+      else { t.style.setProperty("--d", (k * 0.09) + "s"); ro.observe(t); }
+    });
+    $("openBtn").addEventListener("click", function () { welcomeT.forEach(function (t) { t.classList.add("in"); }); });
+
+    var bar = el("div"); bar.id = "progress"; bar.setAttribute("aria-hidden", "true"); document.body.appendChild(bar);
+    var ticking = false;
+    function prog() {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ")";
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(prog); } }, { passive: true });
+  }
 })();
