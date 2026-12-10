@@ -217,3 +217,39 @@ h2,h3,h4,p,ul,ol{margin-top:0}
   .people .track,.photos .track{height:68vh;height:68svh}
 }
 @media (prefers-reduced-motion:reduce){.cover{transition:none}.track{scroll-behavior:auto}html{scroll-behavior:auto}}
+
+/* =====================================================================
+   ANIMATION  -  everything here is switched off for visitors who ask their
+   device to reduce motion. Delete this block to remove all animation.
+   ===================================================================== */
+.cover{background:none;overflow:hidden}
+.cover::before{content:"";position:absolute;inset:-4%;z-index:0;background:linear-gradient(rgba(20,50,35,.45),rgba(20,50,35,.7)),url("../images/cover.jpg") center/cover no-repeat}
+.cover-inner{position:relative;z-index:1}
+#progress{position:fixed;left:0;top:0;width:100%;height:2px;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);z-index:30;pointer-events:none}
+.cards li,.swatches .sw{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .25s}
+.cards li:hover{transform:translateY(-4px);border-color:var(--gold-l)}
+.swatches li:hover .sw{transform:scale(1.14)}
+.page-nav button{transition:background .25s,transform .25s}.page-nav button:hover{transform:scale(1.35)}
+.music{transition:border-color .25s,transform .25s}.music:hover{transform:scale(1.06);border-color:var(--gold-l)}
+
+@media (prefers-reduced-motion:no-preference){
+  @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+  @keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  @keyframes tick{from{opacity:.25;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  @keyframes ring{from{opacity:.6;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
+  .cover::before{animation:kb 22s ease-out both}
+  .cover-inner>*{animation:up 1.2s cubic-bezier(.2,.7,.2,1) both}
+  .cover-inner>:nth-child(1){animation-delay:.15s}.cover-inner>:nth-child(2){animation-delay:.3s}
+  .cover-inner>:nth-child(3){animation-delay:.5s}.cover-inner>:nth-child(4){animation-delay:.65s}
+  .cover-inner>:nth-child(5){animation-delay:.8s}.cover-inner>:nth-child(6){animation-delay:1s}
+  .cover-inner>:nth-child(7){animation-delay:1.2s}
+  .cover.gone .cover-inner{transform:scale(.96);opacity:0;transition:transform 1s ease,opacity .6s ease}
+  .anim .rv{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+  .anim .rv.in{opacity:1;transform:none}
+  .count div:last-child b{animation:tick .55s ease-out}
+  .pane{transition:opacity .5s ease}.pane[inert]{opacity:.12}
+  .music:not(.muted)::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--gold-l);animation:ring 2.6s ease-out infinite;pointer-events:none}
+  .tabs button,.arrow,.btn-map,.rsvp-form .btn-open,.btn-open{transition:all .3s cubic-bezier(.2,.7,.2,1)}
+  .arrow:hover:not(:disabled){transform:translateY(-50%) scale(1.08)}
+  .btn-open:hover,.rsvp-form .btn-open:hover{transform:translateY(-2px)}
+}
